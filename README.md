@@ -4,17 +4,17 @@ BearingIQ is a full-stack starter implementation based on the supplied Batch-241
 
 ## Included in this ZIP
 
-- React + Vite + TypeScript frontend with **Create Account**, **Login**, protected workspace, dataset upload, dataset list, feature view, evaluation, history and settings.
+- React + Vite + TypeScript frontend with Create Account, Login, protected workspace, dataset upload, dataset list, feature view, evaluation, history and settings.
 - FastAPI backend with JWT authentication, password hashing, dataset upload, numeric-file validation, feature extraction and a Random Forest baseline endpoint.
 - MySQL schema/bootstrap script and `.env.example`. SQLite is the default for a quick local smoke test; configure MySQL in `backend/.env` for the intended database deployment.
 - Vibration features: RMS, standard deviation, peak-to-peak, kurtosis, crest factor, skewness and three normalized FFT energy bands.
 
 ## Important research limitations — read before interpreting results
 
-1. The PPT names PRONOSTIA / FEMTO-ST and calls for separate bearing runs for train/validation/test. Upload one numeric CSV/TXT/DAT bearing-run file at a time. This starter does **not** download or bundle the dataset.
+1. The PPT names PRONOSTIA / FEMTO-ST and calls for separate bearing runs for train/validation/test. Upload one numeric CSV/TXT/DAT bearing-run file at a time. This starter does not download or bundle the dataset.
 2. Current upload parser supports numeric CSV, tab/whitespace-delimited TXT and DAT files. It assumes a two-column vibration file can be combined as the RMS magnitude of its first two channels; a single-column file is used directly. Confirm the exact data format and sampling metadata of your downloaded dataset before formal experiments.
-3. Feature extraction is real and computed from the uploaded file. The current Random Forest endpoint is a **baseline demonstration** that creates relative window-count labels from one uploaded sequence. Its MAE/RMSE are in relative windows, not hours/cycles, and its random split is not a substitute for a bearing-run-wise evaluation. Do not report these as final research results.
-4. A validated DRL agent is **not yet implemented** in this starter. The PPT requires a defined state, action, reward and evaluation on held-out bearing runs. The UI deliberately does not fabricate DRL predictions or RUL values. This must be the next research implementation step, after confirming dataset format and RUL label/time units.
+3. Feature extraction is real and computed from the uploaded file. The current Random Forest endpoint is a baseline demonstration that creates relative window-count labels from one uploaded sequence. Its MAE/RMSE are in relative windows, not hours/cycles, and its random split is not a substitute for a bearing-run-wise evaluation. Do not report these as final research results.
+4. A validated DRL agent is not yet implemented in this starter. The PPT requires a defined state, action, reward and evaluation on held-out bearing runs. The UI deliberately does not fabricate DRL predictions or RUL values. This must be the next research implementation step, after confirming dataset format and RUL label/time units.
 5. This is a research prototype, not a safety-certified industrial monitoring system.
 
 ## Requirements
@@ -71,17 +71,17 @@ Restart Vite after changing environment variables.
 
 ## 3. First use
 
-1. Open the frontend and select **Create account**.
+1. Open the frontend and select Create account.
 2. Register with your name, email and a password of at least 8 characters.
 3. Sign in. The dashboard is protected by the API's JWT authentication.
 4. Upload one numeric bearing vibration file (`.csv`, `.txt` or `.dat`, max 100 MB).
-5. Select the uploaded run and click **Extract features**.
+5. Select the uploaded run and click Extract features.
 6. Review the computed feature values and signal preview.
 7. Optionally run the Random Forest baseline. Interpret metrics only as relative-window baseline metrics with the limitations above.
 
 ## Dataset guidance
 
-Use the PRONOSTIA / FEMTO-ST dataset named in the PPT. Preserve the original bearing/run identity and chronological order. For formal model evaluation, construct a run manifest and split **by bearing run**, not by randomly splitting windows from the same run. Record sampling frequency, measurement interval, operating condition, and the failure definition. Map remaining windows to time/cycles only when the acquisition interval is known and documented.
+Use the PRONOSTIA / FEMTO-ST dataset named in the PPT. Preserve the original bearing/run identity and chronological order. For formal model evaluation, construct a run manifest and split by bearing run, not by randomly splitting windows from the same run. Record sampling frequency, measurement interval, operating condition, and the failure definition. Map remaining windows to time/cycles only when the acquisition interval is known and documented.
 
 ## Main API routes
 
